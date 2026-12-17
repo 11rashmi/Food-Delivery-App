@@ -1,0 +1,17 @@
+body{background:#faf6eb;color:#153e32;font:16px Arial;margin:0}
+header{background:#153e32;color:#ffda78;font:bold 30px Georgia;padding:20px 6%}
+small{float:right;color:white;font:11px/34px Arial;letter-spacing:1px}
+main{max-width:740px;margin:32px auto;padding:0 16px}
+h1{font: bold 42px Georgia}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+article,aside{background:white;padding:22px;border-radius:18px;border:1px solid #e7dfcc}
+i{display:block;text-align:center;font:72px/112px sans-serif;background:#ffe7bd;border-radius:12px}
+article+article i{background:#dcebd7}
+h2{margin:12px 0 6px}
+p,#message{font-weight:bold;font-size:19px}
+button{border:none;background:#176247;color:white;padding:12px 18px;border-radius:22px;font-weight:bold;cursor:pointer}
+button:hover{background:#103d30}
+button:disabled{background:#68736e;cursor:default}
+aside,#message{margin-top:18px}
+#items button{padding:5px 12px;margin:3px 10px}
+@media(max-width:410px){small{display:none}}
