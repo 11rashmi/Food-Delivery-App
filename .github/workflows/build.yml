@@ -9,7 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Verify Application Files
         run: |
           for file in index.html style.css script.js; do test -s "$file"; done
@@ -18,15 +18,17 @@ jobs:
         run: |
           zip Food-Delivery-App.zip index.html style.css script.js
           unzip -t Food-Delivery-App.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
+        id: package
         with:
           name: Food-Delivery-Build
           path: Food-Delivery-App.zip
           retention-days: 7
           if-no-files-found: error
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
-          name: Food-Delivery-Build
+          artifact-ids: ${{ steps.package.outputs.artifact-id }}
+          merge-multiple: true
           path: downloaded
       - name: Verify downloaded build
         run: |
